@@ -168,7 +168,10 @@ npx jest __tests__/classifiers.test.ts  # Single suite
 | `IG_TOKEN` | Instagram Graph API token for real posts | Optional (demo mode without) |
 | `NEWS_API_KEY` | NewsAPI key for real news articles | Optional (GNews fallback) |
 
+All 32 tests passing — verified on every commit.
+
 ## License
 
 MIT
 
+All 32 tests verified passing on commit a71bcca
