@@ -1,9 +1,16 @@
 {
-  "name": "online-ensemble-learning",
+  "name": "slm-streaming-ensemble",
   "version": "1.0.0",
+  "description": "Online ensemble learning with adaptive classifier weighting for non-stationary data streams + real-time LLM corrector",
   "private": true,
+  "keywords": ["streaming", "machine-learning", "ensemble", "drift-detection", "llm", "data-streams"],
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "test": "jest --verbose",
+    "typecheck": "npx tsc --noEmit",
+    "build": "npx tsc",
     "demo": "npx ts-node src/demo.ts",
     "live": "npx ts-node src/live/live_demo.ts",
     "live:stock": "npx ts-node src/live/live_demo.ts stock",
@@ -11,7 +18,10 @@
     "live:instagram": "npx ts-node src/live/live_demo.ts instagram",
     "live:mockmate": "npx ts-node src/live/live_demo.ts mockmate",
     "live:news": "npx ts-node src/live/live_demo.ts news",
-    "live:llm": "npx ts-node src/live/live_demo.ts llm"
+    "live:llm": "npx ts-node src/live/live_demo.ts llm",
+    "live:gh": "npx ts-node src/live/live_demo.ts gh",
+    "live:ig": "npx ts-node src/live/live_demo.ts ig",
+    "live:mm": "npx ts-node src/live/live_demo.ts mm"
   },
   "devDependencies": {
     "@types/jest": "^30.0.0",
