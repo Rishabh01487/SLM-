@@ -20,3 +20,77 @@ A streaming machine learning system that trains classifiers online (one sample a
 | **LLM Real-Time Corrector** | Classifies query domain → fetches live data → corrects static LLM output with proof |
 | **Live Integrations** | Stock (Yahoo Finance), Crypto (CoinGecko), Weather (wttr.in), Exchange (Frankfurter API), GitHub, Instagram, MockMate, News |
 
+## Architecture
+
+```
+┌─────────────────────────────────────────────────────────┐
+│                    Data Stream                           │
+│  (SEA / Hyperplane / RBF / Concat / Live APIs)          │
+└─────────────────────┬───────────────────────────────────┘
+                      │
+                      ▼
+┌─────────────────────────────────────────────────────────┐
+│              AdaptiveWeightedEnsemble                    │
+│  ┌──────────┐ ┌──────────┐ ┌──────────┐                 │
+│  │NaiveBayes│ │Perceptron│ │Hoeffding │  ... (up to N)  │
+│  └──────────┘ └──────────┘ └──────────┘                 │
+│                                                          │
+│  Softmax weighting ← sliding-window accuracy            │
+│  Drift detection (ADWIN + DDM) → reset + replace        │
+└─────────────────────┬───────────────────────────────────┘
+                      │
+                      ▼
+┌─────────────────────────────────────────────────────────┐
+│              Prediction + Metrics                        │
+│  Weighted vote → class label + confidence               │
+└─────────────────────────────────────────────────────────┘
+
+LLM Corrector Flow:
+  User Query → QueryClassifier → SimulatedLLM (stale 2024 data)
+                               → Live DataSource (real-time API)
+                               → SLM detects drift → corrected answer + proof
+```
+
+## Installation
+
+```bash
+git clone https://github.com/Rishabh01487/SLM-.git
+cd SLM-
+npm install
+npm test            # Run 32 tests (should all pass)
+npm run demo        # Basic ensemble demo
+```
+
+## Usage
+
+### Run all integrations
+```bash
+npm run live
+```
+
+### Single integration (mode commands)
+```bash
+npm run live stock AAPL           # Stock price monitor
+npm run live github octocat       # GitHub live commit stream
+npm run live instagram my_id      # Instagram activity tracker
+npm run live mockmate             # MockMate interview predictor
+npm run live news BBC             # News feed with topic windows
+npm run live llm                  # LLM real-time corrector
+```
+
+### Shortcuts
+```bash
+npm run live gh octocat           # Same as github
+npm run live ig my_id             # Same as instagram
+npm run live mm                   # Same as mockmate
+npm run live correct              # Same as llm
+```
+
+### Smart argument routing
+```bash
+npm run live AAPL                 # All-caps → stock only
+npm run live my_username          # Lowercase → instagram only
+npm run live AAPL octocat         # Stock + github
+npm run live AAPL octocat my_id   # Stock + github + instagram
+```
+
