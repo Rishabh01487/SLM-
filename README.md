@@ -9,3 +9,14 @@
 
 A streaming machine learning system that trains classifiers online (one sample at a time) and dynamically reweights them using softmax-smoothed accuracy. Includes a **real-time LLM Corrector** that patches stale AI answers with live data from 4 free APIs.
 
+## Features
+
+| Component | Description |
+|-----------|-------------|
+| **3 Online Classifiers** | Naive Bayes, Perceptron, Hoeffding Tree — all train incrementally |
+| **AdaptiveWeightedEnsemble** | Softmax weighting (temp=5) over sliding-window accuracy; replaces bottom 30% on drift |
+| **Drift Detection** | ADWIN (adaptive windowing) + DDM (Drift Detection Method) |
+| **4 Stream Generators** | SEA, Hyperplane, RandomRBF, ConcatStream (with drift injection) |
+| **LLM Real-Time Corrector** | Classifies query domain → fetches live data → corrects static LLM output with proof |
+| **Live Integrations** | Stock (Yahoo Finance), Crypto (CoinGecko), Weather (wttr.in), Exchange (Frankfurter API), GitHub, Instagram, MockMate, News |
+
