@@ -1,0 +1,24 @@
+{
+  "name": "online-ensemble-learning",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "jest --verbose",
+    "demo": "npx ts-node src/demo.ts",
+    "live": "npx ts-node src/live/live_demo.ts",
+    "live:stock": "npx ts-node src/live/live_demo.ts stock",
+    "live:github": "npx ts-node src/live/live_demo.ts github",
+    "live:instagram": "npx ts-node src/live/live_demo.ts instagram",
+    "live:mockmate": "npx ts-node src/live/live_demo.ts mockmate",
+    "live:news": "npx ts-node src/live/live_demo.ts news",
+    "live:llm": "npx ts-node src/live/live_demo.ts llm"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^26.0.0",
+    "jest": "^30.4.2",
+    "ts-jest": "^29.4.11",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
+  }
+}
